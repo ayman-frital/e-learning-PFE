@@ -1,0 +1,199 @@
+e-learning-main
+│   frontend
+│   ├── src
+│   │   ├── app
+│   │   │   ├── layouts
+│   │   │   │   └── index.ts
+│   │   │   ├── providers
+│   │   │   │   ├── AuthProvider.jsx
+│   │   │   │   └── index.ts
+│   │   │   ├── router
+│   │   │   │   ├── index.jsx
+│   │   │   │   └── index.ts
+│   │   │   └── store
+│   │   │       └── index.ts
+│   │   ├── components
+│   │   │   ├── atoms
+│   │   │   │   ├── Button.jsx
+│   │   │   │   ├── Card.jsx
+│   │   │   │   └── Typography.jsx
+│   │   │   ├── AdminSidebar.jsx
+│   │   │   ├── Chatbot.jsx
+│   │   │   ├── CommentSystem.jsx
+│   │   │   ├── ErrorBoundary.jsx
+│   │   │   ├── LearningHistory.jsx
+│   │   │   ├── LoadingSpinner.jsx
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── ProgressBar.jsx
+│   │   │   ├── ResourcesChatbot.jsx
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── Statistics.jsx
+│   │   │   └── VideoPlayer.jsx
+│   │   ├── config
+│   │   │   ├── Certificate.js
+│   │   │   ├── CertificateCard.jsx
+│   │   │   ├── certificateController.js
+│   │   │   ├── certificateRoutes.js
+│   │   │   ├── certificateService.js
+│   │   │   ├── constants.js
+│   │   │   └── MyCertificates.jsx
+│   │   ├── entities
+│   │   │   ├── community
+│   │   │   │   └── index.ts
+│   │   │   ├── course
+│   │   │   │   └── index.ts
+│   │   │   ├── enrollment
+│   │   │   │   └── index.ts
+│   │   │   ├── review
+│   │   │   │   └── index.ts
+│   │   │   └── user
+│   │   │       └── index.ts
+│   │   ├── features
+│   │   │   ├── auth
+│   │   │   │   ├── api
+│   │   │   │   │   └── authService.ts
+│   │   │   │   ├── model
+│   │   │   │   │   └── authSlice.ts
+│   │   │   │   ├── ui
+│   │   │   │   │   └── ProtectedRoute.tsx
+│   │   │   │   └── index.ts
+│   │   │   ├── community-management
+│   │   │   │   └── index.ts
+│   │   │   ├── create-course
+│   │   │   │   └── index.ts
+│   │   │   ├── enroll-course
+│   │   │   │   └── index.ts
+│   │   │   ├── progress-tracking
+│   │   │   │   └── index.ts
+│   │   │   ├── submit-review
+│   │   │   │   └── index.ts
+│   │   │   └── update-profile
+│   │   │       └── index.ts
+│   │   ├── hooks
+│   │   │   ├── index.js
+│   │   │   ├── useLessons.js
+│   │   │   ├── useModules.js
+│   │   │   └── useProgress.js
+│   │   ├── images
+│   │   │   ├── home.webp
+│   │   │   ├── pic.webp
+│   │   │   ├── pic1.webp
+│   │   │   └── readingBook.png
+│   │   ├── pages
+│   │   │   ├── admin
+│   │   │   │   ├── AdminCategories.jsx
+│   │   │   │   ├── AdminDashboard.jsx
+│   │   │   │   ├── AdminLessons.jsx
+│   │   │   │   ├── AdminModules.jsx
+│   │   │   │   ├── AllCommunities.jsx
+│   │   │   │   ├── AllPaths.jsx
+│   │   │   │   ├── AllPosts.jsx
+│   │   │   │   ├── CreateCommunity.jsx
+│   │   │   │   ├── CreatePaths.jsx
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── ManageParticipants.jsx
+│   │   │   │   ├── ManagePosts.jsx
+│   │   │   │   ├── ModifyPath.jsx
+│   │   │   │   └── Users.jsx
+│   │   │   ├── auth
+│   │   │   │   ├── Auth.jsx
+│   │   │   │   ├── ForgotPassword.jsx
+│   │   │   │   ├── index.ts
+│   │   │   │   ├── Login.jsx
+│   │   │   │   ├── ResetPassword.jsx
+│   │   │   │   └── Signup.jsx
+│   │   │   ├── course-details
+│   │   │   │   └── index.ts
+│   │   │   ├── dashboard
+│   │   │   │   └── index.ts
+│   │   │   ├── home
+│   │   │   │   └── index.ts
+│   │   │   ├── user
+│   │   │   │   ├── About.jsx
+│   │   │   │   ├── Blog.jsx
+│   │   │   │   ├── Certificate.js
+│   │   │   │   ├── certificateController.js
+│   │   │   │   ├── certificateRoutes.js
+│   │   │   │   ├── Communities.jsx
+│   │   │   │   ├── Contact.jsx
+│   │   │   │   ├── CreatePost.jsx
+│   │   │   │   ├── LearningPaths.jsx
+│   │   │   │   ├── LessonPlayer.jsx
+│   │   │   │   ├── migrateProgress.js
+│   │   │   │   ├── Paths.jsx
+│   │   │   │   ├── ProgressDashboard.jsx
+│   │   │   │   ├── Resources.jsx
+│   │   │   │   ├── Subcategory.jsx
+│   │   │   │   ├── SubcategoryList.jsx
+│   │   │   │   ├── Technology.jsx
+│   │   │   │   ├── UserDashboard.jsx
+│   │   │   │   ├── VideoPlayer.jsx
+│   │   │   │   ├── ViewLessons.jsx
+│   │   │   │   └── ViewModules.jsx
+│   │   │   ├── Home.jsx
+│   │   │   └── Profile.jsx
+│   │   ├── services
+│   │   │   ├── categoryService.js
+│   │   │   ├── communityService.js
+│   │   │   ├── ContinueLearningBanner.jsx
+│   │   │   ├── CourseProgressCard.jsx
+│   │   │   ├── learningPathService.js
+│   │   │   ├── lessonService.js
+│   │   │   ├── moduleService.js
+│   │   │   ├── postsService.js
+│   │   │   ├── ProgressBar.jsx
+│   │   │   ├── progressService.js
+│   │   │   ├── useLessonProgress.js
+│   │   │   ├── UserProgress.js
+│   │   │   └── userService.js
+│   │   ├── shared
+│   │   │   ├── components
+│   │   │   │   └── index.ts
+│   │   │   ├── hooks
+│   │   │   │   └── index.ts
+│   │   │   ├── lib
+│   │   │   ├── types
+│   │   │   │   └── index.ts
+│   │   │   ├── ui
+│   │   │   │   └── index.ts
+│   │   │   └── utils
+│   │   │       └── index.ts
+│   │   ├── toolkit
+│   │   │   ├── features
+│   │   │   │   ├── auth
+│   │   │   │   │   └── authSlice.jsx
+│   │   │   │   ├── lessons
+│   │   │   │   │   └── lessonsSlice.jsx
+│   │   │   │   ├── modules
+│   │   │   │   │   └── modulesSlice.jsx
+│   │   │   │   └── progress
+│   │   │   │       └── progressSlice.jsx
+│   │   │   └── store.jsx
+│   │   ├── utils
+│   │   │   ├── apiClient.js
+│   │   │   └── errorHandler.js
+│   │   ├── widgets
+│   │   │   ├── course-card-grid
+│   │   │   │   └── index.ts
+│   │   │   ├── dashboard-header
+│   │   │   │   └── index.ts
+│   │   │   ├── navbar
+│   │   │   │   └── index.ts
+│   │   │   └── sidebar
+│   │   │       └── index.ts
+│   │   ├── App.jsx
+│   │   ├── FSD_ARCHITECTURE.md
+│   │   ├── FSD_EXAMPLES.md
+│   │   ├── FSD_IMPLEMENTATION.md
+│   │   ├── FSD_MIGRATION_GUIDE.md
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .env
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── tailwind.config.js
+│   └── vite.config.js

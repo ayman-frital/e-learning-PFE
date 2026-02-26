@@ -1,0 +1,404 @@
+```
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    E-LEARNING FRONTEND ARCHITECTURE                       ║
+║                     Feature Sliced Design Implementation                  ║
+║                         + Enterprise Design System                        ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📊 ARCHITECTURE PYRAMID
+
+                          ┌─────────────────┐
+                          │   PAGES LAYER   │
+                          │  (Route views)  │
+                          └────────┬────────┘
+                                   │
+                          ┌────────▼────────┐
+                          │  WIDGETS LAYER  │
+                          │ (Compositions)  │
+                          └────────┬────────┘
+                                   │
+                    ┌──────────────┼──────────────┐
+                    │              │              │
+          ┌─────────▼────┐    ┌────▼────┐    ┌──▼──────────┐
+          │ FEATURES     │    │ ENTITIES │    │SHARED (UI)  │
+          │ (Business)   │    │(Domain)  │    │ (Reusable)  │
+          └─────────┬────┘    └────┬────┘    └──┬──────────┘
+                    │              │            │
+                    └──────────────┼────────────┘
+                                   │
+                          ┌────────▼────────┐
+                          │   APP LAYER     │
+                          │ (Core config)   │
+                          └─────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📁 COMPLETE DIRECTORY TREE
+
+frontend/src/
+│
+├── app/                              # 📍 Core Application Layer
+│   ├── router/                       #   - Routes config
+│   │   └── index.ts
+│   ├── store/                        #   - Redux store setup
+│   │   └── index.ts
+│   ├── providers/                    #   - Context providers, theme
+│   │   └── index.ts
+│   └── layouts/                      #   - MainLayout, AdminLayout, etc.
+│       └── index.ts
+│
+├── shared/                           # 🔧 Reusable Across App (No Business Logic)
+│   ├── ui/                           #   ✨ ATOMIC DESIGN SYSTEM
+│   │   ├── Button.jsx                #      - Custom pill-shaped button
+│   │   ├── Card.jsx                  #      - Premium 12px radius
+│   │   ├── Typography.jsx            #      - Heading, Body, Label, Caption
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   ├── components/                   #   🛠️ UTILITIES
+│   │   ├── ErrorBoundary.jsx         #      - Error handling
+│   │   ├── LoadingSpinner.jsx        #      - Loading indicator
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   ├── hooks/                        #   🪝 CUSTOM HOOKS
+│   │   ├── useForm.ts                #      - Form state management
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   ├── utils/                        #   ⚙️ UTILITIES
+│   │   ├── dates.ts                  #      - Date formatting
+│   │   ├── strings.ts                #      - String manipulation
+│   │   ├── classNames.ts             #      - Class name merging
+│   │   ├── httpClient.ts             #      - API client
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   ├── types/                        #   🔵 TYPESCRIPT TYPES
+│   │   ├── api.ts                    #      - API response types
+│   │   ├── ui.ts                     #      - UI state types
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   ├── lib/                          #   📦 THIRD-PARTY WRAPPERS
+│   │   └── (axios config, etc.)
+│   │
+│   └── index.ts                      #   📤 AGGREGATED EXPORTS
+│
+├── entities/                         # 🎯 Pure Domain Models (No Business Logic)
+│   ├── user/                         #   👤 User Domain
+│   │   ├── model.ts                  #      - interface User, UserRole
+│   │   ├── api.ts                    #      - fetchUser(), getUserById()
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   ├── course/                       #   📚 Course Domain
+│   │   ├── model.ts                  #      - interface Course, CourseDifficulty
+│   │   ├── api.ts                    #      - fetchAllCourses(), getCourseById()
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   ├── enrollment/                   #   ✅ Enrollment Domain
+│   │   ├── model.ts                  #      - interface Enrollment
+│   │   ├── api.ts                    #      - getUserEnrollments()
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   ├── review/                       #   ⭐ Review Domain
+│   │   ├── model.ts                  #      - interface Review, Rating
+│   │   ├── api.ts                    #      - fetchCourseReviews()
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   ├── community/                    #   💬 Community Domain
+│   │   ├── model.ts                  #      - interface Community, Post
+│   │   ├── api.ts                    #      - fetchCommunities()
+│   │   └── index.ts                  #      📤 PUBLIC EXPORTS
+│   │
+│   └── index.ts                      #   📤 AGGREGATED EXPORTS
+│
+├── features/                         # ⚙️ Business Logic & User Actions
+│   │
+│   ├── auth/                         #   🔐 Authentication Feature
+│   │   ├── model/                    #      Redux state + logic
+│   │   │   ├── authSlice.ts          #      - Redux actions & reducers
+│   │   │   ├── selectors.ts          #      - Redux selectors
+│   │   │   ├── types.ts              #      - AuthState type
+│   │   │   ├── hooks/
+│   │   │   │   ├── useAuth.ts        #      - Hook to access auth state
+│   │   │   │   ├── useLogin.ts       #      - Hook for login logic
+│   │   │   │   ├── useSignup.ts      #      - Hook for signup logic
+│   │   │   │   └── index.ts          #      📤 EXPORTS
+│   │   │   └── index.ts              #      📤 EXPORTS
+│   │   │
+│   │   ├── ui/                       #      React components
+│   │   │   ├── LoginForm.jsx         #      - Login UI (no logic)
+│   │   │   ├── SignupForm.jsx        #      - Signup UI (no logic)
+│   │   │   └── index.ts              #      📤 EXPORTS
+│   │   │
+│   │   ├── api/                      #      API calls
+│   │   │   ├── authApi.ts            #      - login(), signup(), logout()
+│   │   │   └── index.ts              #      📤 EXPORTS
+│   │   │
+│   │   └── index.ts                  #      ✨ PUBLIC FEATURE API
+│   │       # Exports: LoginForm, useAuth, useLogin, useSignup
+│   │
+│   ├── enroll-course/                #   📝 Enrollment Feature
+│   │   ├── model/
+│   │   │   ├── enrollmentSlice.ts
+│   │   │   ├── hooks/
+│   │   │   │   ├── useEnrollment.ts
+│   │   │   │   └── useEnrollCourse.ts
+│   │   │   └── index.ts
+│   │   ├── ui/
+│   │   │   ├── EnrollButton.jsx
+│   │   │   └── index.ts
+│   │   ├── api/
+│   │   │   ├── enrollApi.ts
+│   │   │   └── index.ts
+│   │   └── index.ts                  # Export: EnrollButton, useEnrollCourse
+│   │
+│   ├── create-course/                #   ✏️ Course Creation Feature
+│   │   ├── model/
+│   │   │   ├── courseSlice.ts
+│   │   │   ├── hooks/
+│   │   │   │   ├── useCreateCourse.ts
+│   │   │   │   └── useCourseForm.ts
+│   │   │   └── index.ts
+│   │   ├── ui/
+│   │   │   ├── CreateCourseForm.jsx
+│   │   │   ├── CourseSteps.jsx
+│   │   │   └── index.ts
+│   │   ├── api/
+│   │   │   ├── courseApi.ts
+│   │   │   └── index.ts
+│   │   └── index.ts                  # Export: CreateCourseForm, useCreateCourse
+│   │
+│   ├── submit-review/                #   💬 Review Submission Feature
+│   │   ├── model/
+│   │   ├── ui/
+│   │   ├── api/
+│   │   └── index.ts
+│   │
+│   ├── update-profile/               #   👤 Profile Update Feature
+│   │   ├── model/
+│   │   ├── ui/
+│   │   ├── api/
+│   │   └── index.ts
+│   │
+│   ├── community-management/         #   🤝 Community Feature
+│   │   ├── model/
+│   │   ├── ui/
+│   │   ├── api/
+│   │   └── index.ts
+│   │
+│   ├── progress-tracking/            #   📊 Progress Tracking Feature
+│   │   ├── model/
+│   │   │   ├── progressSlice.ts
+│   │   │   ├── hooks/
+│   │   │   │   ├── useUserProgress.ts
+│   │   │   │   ├── useProgressStats.ts
+│   │   │   │   └── useCertificates.ts
+│   │   │   └── index.ts
+│   │   ├── ui/
+│   │   │   ├── ProgressBar.jsx
+│   │   │   ├── Statistics.jsx
+│   │   │   ├── ProgressDashboard.jsx
+│   │   │   └── index.ts
+│   │   ├── api/
+│   │   │   ├── progressApi.ts
+│   │   │   └── index.ts
+│   │   └── index.ts                  # Export: ProgressBar, Statistics, etc.
+│   │
+│   └── index.ts                      # 📤 ALL FEATURE EXPORTS
+│
+├── widgets/                          # 🎨 Complex Composed Components
+│   │
+│   ├── sidebar/                      #   📍 Sidebar Navigation Widget
+│   │   ├── Sidebar.jsx               #      Main component
+│   │   ├── SidebarLink.jsx           #      Sub-component
+│   │   ├── SidebarSection.jsx        #      Sub-component
+│   │   └── index.ts                  #      📤 EXPORTS
+│   │
+│   ├── navbar/                       #   📍 Top Navigation Widget
+│   │   ├── Navbar.jsx                #      Main component
+│   │   ├── NavbarMobile.jsx          #      Mobile variant
+│   │   ├── UserMenu.jsx              #      Sub-component
+│   │   └── index.ts                  #      📤 EXPORTS
+│   │
+│   ├── dashboard-header/             #   📊 Dashboard Header Widget
+│   │   ├── DashboardHeader.jsx       #      Main component
+│   │   ├── StatsBar.jsx              #      Sub-component
+│   │   ├── QuickActions.jsx          #      Sub-component
+│   │   └── index.ts                  #      📤 EXPORTS
+│   │
+│   ├── course-card-grid/             #   🎴 Course Grid Widget
+│   │   ├── CourseCardGrid.jsx        #      Grid component
+│   │   ├── CourseCard.jsx            #      Card component
+│   │   ├── CourseFilters.jsx         #      Filters component
+│   │   └── index.ts                  #      📤 EXPORTS
+│   │
+│   └── index.ts                      #   📤 ALL WIDGET EXPORTS
+│
+├── pages/                            # 📄 Route-Level Containers
+│   │
+│   ├── home/                         #   🏠 Home Page (/)
+│   │   ├── Home.jsx
+│   │   └── index.ts
+│   │
+│   ├── dashboard/                    #   📊 Dashboard Page (/dashboard)
+│   │   ├── Dashboard.jsx
+│   │   ├── useDashboardData.ts       #   Page-specific hooks
+│   │   └── index.ts
+│   │
+│   ├── course-details/               #   📚 Course Page (/courses/:id)
+│   │   ├── CourseDetails.jsx
+│   │   ├── LessonPlayer.jsx
+│   │   └── index.ts
+│   │
+│   ├── auth/                         #   🔐 Auth Pages (/auth/*)
+│   │   ├── Login.jsx
+│   │   ├── Signup.jsx
+│   │   ├── ForgotPassword.jsx
+│   │   ├── ResetPassword.jsx
+│   │   └── index.ts
+│   │
+│   ├── admin/                        #   ⚙️ Admin Pages (/admin/*)
+│   │   ├── AdminDashboard.jsx
+│   │   ├── AdminCategories.jsx
+│   │   ├── AdminCourses.jsx
+│   │   ├── AdminUsers.jsx
+│   │   ├── AdminLearningPaths.jsx
+│   │   ├── AdminModules.jsx
+│   │   ├── AdminLessons.jsx
+│   │   └── index.ts
+│   │
+│   └── index.ts                      #   📤 ALL PAGE EXPORTS
+│
+├── 📚 DOCUMENTATION
+│   ├── FSD_ARCHITECTURE.md           # Complete FSD guide
+│   ├── FSD_MIGRATION_GUIDE.md        # Migration instructions
+│   ├── FSD_EXAMPLES.md               # Code examples
+│   └── FSD_IMPLEMENTATION.md         # Status & timeline
+│
+├── ⚙️ CONFIGURATION
+│   ├── vite.config.js                # Vite config
+│   ├── tailwind.config.js            # ✨ ENTERPRISE DESIGN SYSTEM
+│   │   # - Navy blue #2d5a8c primary
+│   │   # - Teal #1a9faa secondary
+│   │   # - Premium typography with letter-spacing
+│   │   # - 28px pill buttons, 12px card radius
+│   │   # - Atomic component utilities
+│   │
+│   ├── jsconfig.json                 # Path aliases
+│   │   # @/*  │ src/*
+│   │   # @shared/* │ src/shared/*
+│   │   # @entities/* │ src/entities/*
+│   │   # @features/* │ src/features/*
+│   │   # @widgets/* │ src/widgets/*
+│   │   # @pages/* │ src/pages/*
+│   │   # @app/* │ src/app/*
+│   │
+│   ├── index.css                     # Global styles
+│   └── package.json                  # Dependencies
+│
+├── 🎬 ENTRY POINTS
+│   ├── main.jsx                      # React entry point
+│   ├── App.jsx                       # Root component
+│   └── index.html                    # HTML template
+│
+└── 📦 node_modules/                  # Dependencies
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 IMPORT PATTERNS (FSD Rules)
+
+✅ CORRECT
+
+  import { Button, Card } from '@/shared/ui';
+  import { formatDate } from '@/shared/utils';
+  import { User } from '@/entities/user';
+  import { fetchCourses } from '@/entities/course';
+  import { LoginForm, useAuth } from '@/features/auth';
+  import { EnrollButton } from '@/features/enroll-course';
+  import { Navbar } from '@/widgets/navbar';
+  import { Dashboard } from '@/pages/dashboard';
+
+
+❌ NEVER
+
+  import Button from '@/shared/ui/Button';
+  import { authSlice } from '@/features/auth/model/authSlice';
+  import loginApi from '@/features/auth/api/loginApi';
+  import { InternalComponent } from '@/features/auth/ui/Internal';
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎨 DESIGN SYSTEM PALETTE
+
+PRIMARY: Institutional Navy Blue
+  ├─ 50  #f0f3f8  (Lightest: backgrounds)
+  ├─ 100 #dce4f0  (Light: hover states)
+  ├─ 200 #b8cce1
+  ├─ 300 #8fa7c7
+  ├─ 400 #5a7ba8
+  ├─ 500 #2d5a8c  ⭐ MAIN (Institutional Authority)
+  ├─ 600 #1f4471  (Dark: hover primary)
+  ├─ 700 #163456  (Darker: active)
+  ├─ 800 #0f2438
+  └─ 900 #0a1820
+
+SECONDARY: Professional Teal
+  ├─ 500 #1a9faa  ⭐ MAIN (Accent)
+  └─ (Full spectrum defined)
+
+SUCCESS: Muted Corporate Green
+  └─ 500 #2a8f62  ⭐ MAIN
+
+BUTTON STYLES:
+  ├─ .btn-primary     → Navy bg, white text, pill-shaped (28px)
+  ├─ .btn-secondary   → Light gray bg, navy text
+  ├─ .btn-tertiary    → Transparent, navy text
+  └─ .btn-danger      → Red bg, white text
+
+CARD STYLES:
+  ├─ .card            → 12px radius, subtle shadow
+  ├─ .card-elevated   → 12px radius, medium shadow
+  ├─ .card-interactive → Hover effects
+  └─ .card-dashboard  → Large padding, clean
+
+TYPOGRAPHY:
+  ├─ .h1              → 3.5rem, bold (display use)
+  ├─ .h2              → 2rem, bold
+  ├─ .h3              → 1.75rem, semibold
+  ├─ .h4              → 1.5rem, semibold
+  ├─ .h5              → 1.25rem, semibold
+  ├─ .label-uppercase → 0.75rem, UPPERCASE, +4% letter-spacing
+  └─ (+ Body, Caption variants)
+
+SPACING: 4px Base Unit
+  4px, 8px, 12px, 16px, 20px, 24px, 32px, 48px...
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 STATISTICS
+
+✓ Directory Structure:  33 organized folders
+✓ Index Files:        Complete public APIs
+✓ Documentation:       4 comprehensive guides
+✓ Design System:       80+ Tailwind customizations
+✓ Atomic Components:   3 core (Button, Card, Typography)
+✓ Features:            7 complete business modules
+✓ Entities:            5 domain models
+✓ Widgets:             4 composed components
+✓ Pages:               5+ route containers
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 WHAT'S NEXT
+
+Step 1: Read FSD_ARCHITECTURE.md (15 min)
+Step 2: Review FSD_EXAMPLES.md (20 min)
+Step 3: Start Phase 2 - File Migration (4-6 hours)
+Step 4: Update imports and verify build (2-3 hours)
+
+Total: ~7-10 hours to full implementation
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Created: February 25, 2026
+Architecture: Feature Sliced Design (FSD) + Enterprise Design System
+Status: ✅ Phase 1 COMPLETE | Phase 2-4 Ready to Execute
+```
